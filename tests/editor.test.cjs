@@ -76,8 +76,8 @@ test('invalid projects and unsuitable export names produce actionable messages',
  await env.input('filename','../wrong.html');await env.ids['export-html'].click();assert.equal(env.downloads.length,0);assert.match(env.ids['save-status'].textContent,/filename/);
 });
 test('generated template exactly matches the current student runtime and CSS',()=>{
- const env=boot(),t=env.window.STUDENT_TEMPLATE;assert.equal(t.css,['fonts.css','styles.css','theme.css'].map(f=>fs.readFileSync(path.join(root,'assets',f),'utf8')).join('\n'));
- assert.equal(t.js,['model.js','markdown.js','app.js'].map(f=>fs.readFileSync(path.join(root,'assets',f),'utf8')).join('\n'));
+ const env=boot(),t=env.window.STUDENT_TEMPLATE;assert.equal(t.css,['fonts.css','styles.css','theme.css','juris-tokens.css','juris-navigation.css','juris-pilot.css'].map(f=>fs.readFileSync(path.join(root,'assets',f),'utf8').replace(/\r\n/g,'\n')).join('\n'));
+ assert.equal(t.js,['model.js','markdown.js','app.js'].map(f=>fs.readFileSync(path.join(root,'assets',f),'utf8').replace(/\r\n/g,'\n')).join('\n'));
 });
 test('the standalone editor boots with its embedded assets and exports a student exercise',async()=>{
  const env=environment();const html=fs.readFileSync(path.join(root,'exercise-editor.html'),'utf8');const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];assert.equal(scripts.length,1);vm.runInContext(scripts[0][1],env.ctx);
@@ -85,3 +85,18 @@ test('the standalone editor boots with its embedded assets and exports a student
  let downloaded;env.window.ExerciseExport.download=(name,content)=>downloaded={name,content};await env.ids['export-html'].click();assert.equal(downloaded.name,'negligence.html');assert.match(downloaded.content,/scope of liability/);
 });
 
+
+// The exported page remains self-contained and implements the shared navigation.
+test('export includes the approved navigation, local logo, and accessible negative outcome style',()=>{
+ const env=boot(), html=env.window.ExerciseExport.build(env.window.EXERCISE);
+ assert.match(html, /data-juris-theme="light"/);
+ assert.match(html, /href="https:\/\/profmackelly\.gitbook\.io\/learn\/"/);
+ assert.match(html, /href="https:\/\/profmackelly\.github\.io\/exercises\/" aria-current="true"/);
+ assert.match(html, /href="https:\/\/profmackelly\.github\.io\/slides\/"/);
+ assert.match(html, /src="data:image\/png;base64,/);
+ assert.doesNotMatch(html, /src="scale-dark-books\.png"|<link[^>]+stylesheet|<script[^>]+src=/);
+ assert.match(html, /Red: negative outcome/);
+ assert.match(html, /--juris-negative-bg: #FFF0F1/);
+ const original = JSON.parse(html.match(/id="exercise-data">([\s\S]*?)<\/script>/)[1]);
+ assert.equal(original.nodes.find(n=>n.id==='reduced').type,'success');
+});

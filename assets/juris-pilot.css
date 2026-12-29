@@ -1,0 +1,16 @@
+/* Pilot integration of the opt-in Juris Studies v0.1.0 navigation. */
+.sdj-themed .juris-nav a { color: var(--juris-on-brand); }
+.sdj-themed .juris-nav a:focus-visible { outline: 3px solid var(--juris-on-brand); outline-offset: 2px; }
+/* Existing body, deck and exercise layouts remain in the legacy styles. */
+
+/* Only the opt-in decision-tree student shell and regenerated editor/export use these semantics. */
+[data-juris-theme="light"] .outcome.success { color: var(--juris-positive); background: var(--juris-positive-bg); }
+[data-juris-theme="light"] .outcome.failure { color: var(--juris-negative); background: var(--juris-negative-bg); }
+[data-juris-theme="light"] #diagram svg .success rect { fill: var(--juris-positive-bg); stroke: var(--juris-positive); }
+[data-juris-theme="light"] #diagram svg .failure rect { fill: var(--juris-negative-bg); stroke: var(--juris-negative); }
+[data-juris-theme="light"] #diagram svg .success text { fill: var(--juris-positive); }
+[data-juris-theme="light"] #diagram svg .failure text { fill: var(--juris-negative); }
+[data-juris-theme="light"] #diagram svg a[aria-current="page"] rect { stroke-width: 3; }
+[data-juris-theme="light"] #diagram svg a:focus-visible rect { stroke: var(--juris-focus); stroke-width: 3; stroke-dasharray: 4 2; }
+[data-juris-theme="light"] :is(button, select, input, textarea, .file-button):not(:disabled) { border-color: var(--juris-control); }
+[data-juris-theme="light"] main :is(button, a, summary, input, select, textarea):focus-visible { outline: 3px solid var(--juris-focus); outline-offset: 3px; }

@@ -1,0 +1,5 @@
+# Juris Studies design pilot
+
+Pinned design-system release: 0.1.0 / 6071805dc755971b11e32119a6e2971ce722605a. The two distributable CSS files are the unchanged approved tokens and navigation specimen; juris-pilot.css is a local adapter. Fonts and logo assets remain local, and there are no new runtime dependencies. Light mode only; dark mode remains opt-in and is not enabled for this pilot. Other existing sdj-* theme CSS and generated artifacts retain their current styling.
+
+Student index and both editor entry points are updated together to ensure future standalone exports inherit navigation and outcome colors. Existing saved JSON, routes, runtime and previously exported exercises remain unchanged. Negative outcomes are red; the existing reduced-recovery node is type success and therefore remains green until a separate qualified-outcome presentation field is designed. Its wording remains unchanged. The brand links to the textbook; Restart remains the existing start-over control. Run both Python builders and node tests after changes.

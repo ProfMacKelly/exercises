@@ -1,0 +1,60 @@
+/* Juris Studies design tokens v0.1.0 -- proposal, not an active production dependency.
+   Explicit opt-in scope; no global resets, third-party network dependencies, or automatic dark mode. */
+[data-juris-theme="light"], [data-juris-theme="dark"] {
+  --juris-font-body: Inter, Arial, sans-serif;
+  --juris-font-heading: Inter, Arial, sans-serif;
+  --juris-font-code: "IBM Plex Mono", monospace;
+  --juris-text-size: 1rem;
+  --juris-text-leading: 1.75;
+  --juris-radius: 0.75rem;
+  --juris-radius-control: 0.375rem;
+  --juris-space-1: 0.25rem;
+  --juris-space-2: 0.5rem;
+  --juris-space-3: 0.75rem;
+  --juris-space-4: 1rem;
+  --juris-space-6: 1.5rem;
+  --juris-space-8: 2rem;
+  --juris-content-max: 87.5rem;
+}
+[data-juris-theme="light"] {
+  --juris-brand: #0B4779;
+  --juris-on-brand: #FFFFFF;
+  --juris-surface: #FFFFFF;
+  --juris-subtle: #F6F8FA;
+  --juris-ink: #1B2F40;
+  --juris-muted: #5B6A76;
+  --juris-link: #0B4779;
+  --juris-link-hover: #053966;
+  --juris-line: #DDE5ED;
+  --juris-control: #788A9B;
+  --juris-focus: #0B4779;
+  --juris-positive: #2C5E36;
+  --juris-positive-bg: #E9F3EB;
+  --juris-negative: #A51C26;
+  --juris-negative-bg: #FFF0F1;
+  --juris-caution: #805200;
+  --juris-caution-bg: #FFF0D8;
+  --juris-info: #053966;
+  --juris-info-bg: #EAF2FA;
+}
+[data-juris-theme="dark"] {
+  --juris-brand: #0B4779;
+  --juris-on-brand: #FFFFFF;
+  --juris-surface: #142432;
+  --juris-subtle: #1E3241;
+  --juris-ink: #F0F5F9;
+  --juris-muted: #BBCAD5;
+  --juris-link: #A9D7FF;
+  --juris-link-hover: #D4EBFF;
+  --juris-line: #395365;
+  --juris-control: #7C97AA;
+  --juris-focus: #A9D7FF;
+  --juris-positive: #B7E4BF;
+  --juris-positive-bg: #203D2A;
+  --juris-negative: #FFC1C5;
+  --juris-negative-bg: #4B2730;
+  --juris-caution: #FFE0A3;
+  --juris-caution-bg: #453212;
+  --juris-info: #D4EBFF;
+  --juris-info-bg: #193D59;
+}

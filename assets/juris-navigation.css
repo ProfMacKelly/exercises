@@ -1,0 +1,71 @@
+/* Juris Studies v0.1.0 -- header component, only on explicit opt-in containers.
+   Never attach to a full-screen deck or override a renderer's viewport. */
+.juris-nav {
+  box-sizing: border-box;
+  background: var(--juris-brand);
+  color: var(--juris-on-brand);
+  font-family: var(--juris-font-body);
+}
+.juris-nav__inner {
+  box-sizing: border-box;
+  max-width: var(--juris-content-max);
+  margin-inline: auto;
+  padding: var(--juris-space-3) clamp(1rem, 4vw, 3rem);
+  min-height: 4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--juris-space-3) var(--juris-space-6);
+}
+.juris-nav__brand, .juris-nav__links a {
+  color: var(--juris-on-brand);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.juris-nav__brand {
+  gap: var(--juris-space-2);
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+.juris-nav__brand img {
+  width: 32px;
+  height: 32px;
+  display: block;
+  object-fit: contain;
+}
+.juris-nav__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--juris-space-1) var(--juris-space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.juris-nav__links a {
+  padding-inline: var(--juris-space-3);
+  border-radius: var(--juris-radius-control);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.juris-nav__links a:hover,
+.juris-nav__links a[aria-current="true"] {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.juris-nav__links a[aria-current="true"] {
+  box-shadow: inset 0 -3px var(--juris-on-brand);
+  font-weight: 700;
+}
+.juris-nav a:focus-visible {
+  outline: 3px solid var(--juris-on-brand);
+  outline-offset: 2px;
+}
+@media (max-width: 36rem) {
+  .juris-nav__links { flex-basis: 100%; }
+  .juris-nav__links a { padding-inline: var(--juris-space-2); }
+}
+@media print { .juris-nav { display: none; } }
