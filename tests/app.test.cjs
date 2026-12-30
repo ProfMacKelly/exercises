@@ -64,3 +64,16 @@ test('data validator rejects broken destinations and duplicate IDs; layout preve
  data=clone();data.nodes[1].id=data.nodes[0].id;assert.throws(()=>app.validate(data),/unique/);
  data=clone();data.nodes[1].column=0;const ready=app.validate(data);assert.equal(new Set(ready.nodes.map(n=>`${n.row},${n.column}`)).size,ready.nodes.length);
 });
+
+
+test('negligence feedback distinguishes the counterfactual, legal harm, and conditional defense outcomes',()=>{
+ const app=boot(), n=id=>app.tree.nodes.find(x=>x.id===id);
+ assert.match(n('actual-cause').body,/If not, the breach is a factual cause/);
+ assert.match(n('actual-cause').body,/harm would have occurred anyway, ordinary but-for causation is not established/);
+ assert.match(n('actual-cause').body,/Wisconsin.*substantial factor/);
+ assert.match(n('damages').body,/not the dollar amount/);
+ assert.match(n('defenses').example,/50% fault each, Wisconsin generally allows \$5,000; Colorado bars recovery/);
+ assert.match(n('reduced').body,/40% plaintiff fault reduces \$10,000 to \$6,000/);
+ assert.match(n('barred').body,/differs from failing to establish an element/);
+ assert.match(n('recovery').body,/If the earlier required elements have all been established/);
+});
