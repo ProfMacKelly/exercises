@@ -17,7 +17,7 @@ class Element {
   querySelectorAll(tag){return this.children.flatMap(c=>[...(c.tag===tag?[c]:[]),...c.querySelectorAll(tag)]);}
 }
 function boot(hash='') {
-  const ids=Object.fromEntries(['question','diagram','trail','back','restart','zoom-in','zoom-out','zoom-reset','workspace'].map(id=>[id,new Element('div')]));
+  const ids=Object.fromEntries(['question','diagram','trail','back','restart','zoom-in','zoom-out','zoom-reset','workspace','exercise-references'].map(id=>[id,new Element('div')]));
   const modes=['both','text','diagram'].map(v=>{const b=new Element('button');b.dataset.view=v;return b;});
   const events={},location={hash},entries=[{hash,state:null}];let cursor=0;
   const history={get state(){return entries[cursor].state;},replaceState(state,_,url){entries[cursor]={state,hash:url || location.hash};location.hash=entries[cursor].hash;},pushState(state,_,url){entries.splice(cursor+1);entries.push({state,hash:url});cursor++;location.hash=url;},back(){if(cursor>0){cursor--;location.hash=entries[cursor].hash;(events.popstate||[]).forEach(f=>f());}},forward(){if(cursor<entries.length-1){cursor++;location.hash=entries[cursor].hash;(events.popstate||[]).forEach(f=>f());}}};
@@ -76,4 +76,18 @@ test('negligence feedback distinguishes the counterfactual, legal harm, and cond
  assert.match(n('reduced').body,/40% plaintiff fault reduces \$10,000 to \$6,000/);
  assert.match(n('barred').body,/differs from failing to establish an element/);
  assert.match(n('recovery').body,/If the earlier required elements have all been established/);
+});
+
+test('contextual links render to the verified textbook anchors and slide deck without changing routes',()=>{
+ const base='https://profmackelly.gitbook.io/learn/sourcebooks/business-law-i/tort-law/negligence';
+ const deck='https://profmackelly.github.io/slides/slidev-deck/';
+ const anchors={duty:'duty-of-care',damages:'damages',breach:'breach-of-duty-of-care','actual-cause':'actual-cause','proximate-cause':'proximate-cause',defenses:'defenses-to-negligence-claims'};
+ for(const [id,section] of Object.entries(anchors)){
+  const app=boot('#/'+id);const links=app.ids.question.querySelectorAll('a').map(a=>a.href);
+  assert.ok(links.includes(base+'#'+section),id);assert.equal(app.location.hash,'#/'+id);
+  if(id==='duty')assert.ok(links.includes(deck));
+  if(id==='defenses')assert.ok(links.includes(base+'#comparative-negligence'));
+  const related=app.ids['exercise-references'].querySelectorAll('a').map(a=>a.href);
+  assert.ok(related.includes(base));assert.ok(related.includes(deck));
+ }
 });
