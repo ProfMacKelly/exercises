@@ -21,3 +21,7 @@ Run applicable tests; verify route logic, choices, outcome feedback, back/restar
 
 ## Workflow
 Read current main, preserve unrelated changes and make a separate task branch. Prepare a focused commit and draft pull request for review. Do not merge or publish without explicit owner authorization. Verify the affected public Pages URL after approved deployment. Preserve branding, licensing, stable links and existing deployment settings unless the task specifically changes them.
+
+## Repository quality checks (Phase 4C)
+
+[Exercise quality checks](.github/workflows/exercise-quality.yml) run the two documented generators and Node tests on PRs to main, main pushes and manual dispatch. The regenerated template and standalone editor must match the committed versions; if they differ, regenerate and review the files locally before committing. No workflow writes changes back or publishes student exports. It checks the maintained default decision tree and editor, not unrelated standalone activities, browser-specific behavior, mobile accessibility or legal accuracy.
