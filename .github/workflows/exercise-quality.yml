@@ -1,0 +1,43 @@
+name: Exercise quality checks
+
+'on':
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validation:
+    name: Decision-tree tests and generated editor consistency
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Rebuild embedded student template and standalone editor
+        run: |
+          python scripts/build-export-template.py
+          python scripts/build-editor.py
+      - name: Run exercise and editor tests
+        run: node --test tests/*.test.cjs
+      - name: Check generated files match committed copies
+        run: git diff --exit-code -- assets/export-template.js exercise-editor.html
