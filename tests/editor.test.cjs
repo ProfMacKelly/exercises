@@ -100,3 +100,15 @@ test('export includes the approved navigation, local logo, and accessible negati
  const original = JSON.parse(html.match(/id="exercise-data">([\s\S]*?)<\/script>/)[1]);
  assert.equal(original.nodes.find(n=>n.id==='reduced').type,'success');
 });
+
+
+test('standalone editor exports the revised causation and comparative-fault teaching content',()=>{
+ const env=environment();const html=fs.readFileSync(path.join(root,'exercise-editor.html'),'utf8');
+ vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],env.ctx);
+ const exported=env.window.ExerciseExport.build(env.window.EXERCISE);
+ const data=JSON.parse(exported.match(/id="exercise-data">([\s\S]*?)<\/script>/)[1]);
+ const original=env.window.EXERCISE;
+ assert.deepEqual(data.nodes.map(n=>n.id),Array.from(original.nodes,n=>n.id));
+ assert.match(data.nodes.find(n=>n.id==='actual-cause').body,/If not, the breach is a factual cause/);
+ assert.match(data.nodes.find(n=>n.id==='defenses').example,/Wisconsin generally allows \$5,000; Colorado bars recovery/);
+});
