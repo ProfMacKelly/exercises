@@ -112,3 +112,16 @@ test('standalone editor exports the revised causation and comparative-fault teac
  assert.match(data.nodes.find(n=>n.id==='actual-cause').body,/If not, the breach is a factual cause/);
  assert.match(data.nodes.find(n=>n.id==='defenses').example,/Wisconsin generally allows \$5,000; Colorado bars recovery/);
 });
+
+test('standalone default editor exports contextual links but new projects remain independent',async()=>{
+ const env=environment();const html=fs.readFileSync(path.join(root,'exercise-editor.html'),'utf8');
+ vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],env.ctx);
+ const exported=env.window.ExerciseExport.build(env.window.EXERCISE);
+ const data=JSON.parse(exported.match(/id="exercise-data">([\s\S]*?)<\/script>/)[1]);
+ const base='https://profmackelly.gitbook.io/learn/sourcebooks/business-law-i/tort-law/negligence';
+ assert.ok(data.nodes.find(n=>n.id==='duty').body.includes(base+'#duty-of-care'));
+ assert.ok(data.nodes.find(n=>n.id==='defenses').body.includes(base+'#comparative-negligence'));
+ assert.ok(data.references.includes('https://profmackelly.github.io/slides/slidev-deck/'));
+ await env.ids['new-exercise'].click();const fresh=saved(env);
+ assert.equal(fresh.references,'');assert.ok(!JSON.stringify(fresh).includes(base));
+});
